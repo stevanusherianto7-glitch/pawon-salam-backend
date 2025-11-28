@@ -4,7 +4,7 @@
   "description": "Backend API for Pawon Salam Restaurant Employee Management System",
   "main": "dist/server.js",
   "scripts": {
-    "build": "prisma generate && tsc",
+    "build": "prisma generate && prisma migrate deploy && npm run prisma:seed && tsc",
     "start": "node dist/server.js",
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "prisma:generate": "prisma generate",
@@ -12,7 +12,8 @@
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
     "prisma:seed": "ts-node prisma/seed.ts",
-    "railway:setup": "npm run prisma:migrate:deploy && npm run prisma:seed"
+    "railway:setup": "npm run prisma:migrate:deploy && npm run prisma:seed",
+    "render:setup": "npm run prisma:migrate:deploy && npm run prisma:seed"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"

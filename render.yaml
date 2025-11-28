@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: pawon-salam-backend
+    runtime: node
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://pawonsalam.my.id
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pawon-salam-db
+          property: connectionString
+
+  - type: pserv
+    name: pawon-salam-db
+    runtime: postgres
+    ipAllowList: []  # Only accessible from Render services
